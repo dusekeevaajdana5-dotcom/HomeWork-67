@@ -1,14 +1,22 @@
 import {type ChangeEvent, type SubmitEvent, useState} from "react";
 import type {Meal} from "../../types.ts";
 import axiosApi from "../../axiosApi.ts";
+import {useNavigate} from "react-router-dom";
+import Spinner from "../Spinner/Spinner.tsx";
 
 
 const CalorieTrackerForm = () => {
+    const navigate = useNavigate();
+
     const [meal, setMeal] = useState<Meal>({
         mealType: "Breakfast",
         description: "",
         calories: 0
     });
+
+    const [loading, setLoading] = useState<boolean>(false);
+
+    let form = null;
 
     const onChange = (
         e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -23,13 +31,21 @@ const CalorieTrackerForm = () => {
 
     const onFormSubmit = async (e: SubmitEvent) => {
         e.preventDefault();
+        setLoading(true);
 
        await axiosApi.post("/meal.json", meal);
+       setLoading(false);
+       navigate("/")
     };
+
+    if (loading) {
+        form = <Spinner />;
+    }
 
 
     return (
         <div className="CalorieTrackerForm w-25">
+            {loading && <Spinner />}
             <h4 className="mt-4 mb-4">Add / Edit meal</h4>
             <form onSubmit={onFormSubmit}>
                 <select
