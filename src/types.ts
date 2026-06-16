@@ -8,6 +8,7 @@ export interface Meal {
 }
 
 export interface  Info{
+   id?: string;
    calories: number;
    description: string;
    mealType: Meals;

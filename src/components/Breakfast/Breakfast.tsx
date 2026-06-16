@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import type {Info} from "../../types.ts";
 import axiosApi from "../../axiosApi.ts";
+import DeleteBtn from "../DeleteBtn/DeleteBtn.tsx";
 
 const Breakfast = () => {
 
@@ -22,22 +23,34 @@ const Breakfast = () => {
         void fetchPage();
     }, []);
 
+    const deleteMeal = async (mealId: string) => {
+        await axiosApi.delete(`/meal/${mealId}.json`);
+
+        setBreakfasts(prev =>
+            prev.filter(meal => meal.id !== mealId)
+        );
+    };
+
+
+
+
 
     return (
         <div className="block">
             <h4>Breakfast</h4>
-            <div className="inner-block">
-            {breakfasts.map((meal, index) => (
-                <div key={index}>
+            {breakfasts.map((meal) => (
+                <div key={meal.id}>
                     <p>{meal.description}</p>
                     <p>{meal.calories} kcal</p>
+                    <div className="btns">
+                        <button>Edit</button>
+
+                        <DeleteBtn
+                            onDelete={() => deleteMeal(meal.id)}
+                        />
+                    </div>
                 </div>
             ))}
-            <div className='btns'>
-                <button>Edit</button>
-                <button>Delete</button>
-            </div>
-            </div>
         </div>
     );
 };
