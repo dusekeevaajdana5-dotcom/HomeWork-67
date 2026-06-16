@@ -4,8 +4,12 @@ import axiosApi from "../../axiosApi.ts";
 import {useNavigate} from "react-router-dom";
 import Spinner from "../Spinner/Spinner.tsx";
 
+interface Props {
+    saveClick: () => void;
+}
 
-const CalorieTrackerForm = () => {
+
+const CalorieTrackerForm = ({saveClick} : Props) => {
     const navigate = useNavigate();
 
     const [meal, setMeal] = useState<Meal>({
@@ -15,6 +19,7 @@ const CalorieTrackerForm = () => {
     });
 
     const [loading, setLoading] = useState<boolean>(false);
+
 
     let form = null;
 
@@ -41,6 +46,8 @@ const CalorieTrackerForm = () => {
     if (loading) {
         form = <Spinner />;
     }
+    console.log(form);
+
 
 
     return (
@@ -59,6 +66,7 @@ const CalorieTrackerForm = () => {
                     <option value="Snack">Snack</option>
                     <option value="Dinner">Dinner</option>
                 </select>
+
                 <label htmlFor="description">Meal description</label>
                 <input
                     type="text"
@@ -80,7 +88,7 @@ const CalorieTrackerForm = () => {
                     />
                     <span className="kcal ms-3 fw-bold">kcal</span>
                 </div>
-                <button type="submit" className="mt-4 btn btn-success">Save</button>
+                <button onClick={saveClick}  type="submit" className="mt-4 btn btn-success">Save</button>
             </form>
         </div>
     );

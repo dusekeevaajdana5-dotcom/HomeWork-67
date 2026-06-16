@@ -6,3 +6,9 @@ export interface Meal {
    calories: number;
    description: string;
 }
+
+export interface  Info{
+   calories: number;
+   description: string;
+   mealType: Meals;
+}

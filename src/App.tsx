@@ -7,7 +7,7 @@ const App = () => {
 
   return (
       <>
-          <main className="main">
+          <main className="main container">
               <Routes>
                   <Route  path="/" element={<Home/>}/>
               </Routes>
