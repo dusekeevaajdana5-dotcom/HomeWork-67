@@ -1,16 +1,24 @@
 import {useEffect, useState} from "react";
 import axiosApi from "../../axiosApi.ts";
-import type {Info, Meal} from "../../types.ts";
+import type {Info} from "../../types.ts";
 import DeleteBtn from "../DeleteBtn/DeleteBtn.tsx";
 
 const Dinner = () => {
-    const [dinners, setDinners] = useState<Meal[]>([]);
+    const [dinners, setDinners] = useState<Info[]>([]);
 
     useEffect(() => {
         const fetchPage = async () => {
             const {data} = await axiosApi.get("/meal.json");
 
-            const meals = Object.values(data) as Info[];
+            if (!data) {
+                setDinners([]);
+                return;
+            }
+
+            const meals = Object.keys(data).map(key => ({
+                id: key,
+                ...data[key],
+            }));
 
             const dinnerMeals = meals.filter(
                 meal => meal.mealType === "Dinner"

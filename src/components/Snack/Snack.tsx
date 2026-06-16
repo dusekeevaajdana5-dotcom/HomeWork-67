@@ -9,7 +9,12 @@ const Snack = () => {
     useEffect(() => {
         const fetchPage = async () => {
             const { data } = await axiosApi.get("/meal.json");
-            const meals = Object.values(data) as Info[];
+
+            const meals = Object.keys(data).map(key => ({
+                id: key,
+                ...data[key],
+            }));
+
 
             const snackMeals = meals.filter(meal => meal.mealType === "Snack");
             setSnack(snackMeals);

@@ -11,7 +11,11 @@ const Breakfast = () => {
         const fetchPage = async () => {
             const { data } = await axiosApi.get("/meal.json");
 
-            const meals = Object.values(data) as Info[];
+            const meals = Object.keys(data).map(key => ({
+                id: key,
+                ...data[key],
+            }));
+
 
             const breakfastMeals = meals.filter(
                 meal => meal.mealType === "Breakfast"
